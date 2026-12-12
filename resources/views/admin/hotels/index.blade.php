@@ -11,9 +11,7 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -22,10 +20,7 @@
             font-family: Arial, sans-serif;
         }
 
-        .page-layout {
-            display: flex;
-            min-height: 100vh;
-        }
+        .page-layout { display: flex; min-height: 100vh; }
 
         .sidebar {
             width: 250px;
@@ -42,9 +37,7 @@
             letter-spacing: 1px;
         }
 
-        .muted {
-            color: #aeb8c7;
-        }
+        .muted { color: #aeb8c7; }
 
         .nav-link {
             display: block;
@@ -75,9 +68,7 @@
             padding: 35px;
         }
 
-        .text-gold {
-            color: #c6a15b;
-        }
+        .text-gold { color: #c6a15b; }
 
         .content-card {
             background: #1b2738;
@@ -114,9 +105,7 @@
             white-space: nowrap;
         }
 
-        .table td {
-            color: #e5eaf1;
-        }
+        .table td { color: #e5eaf1; }
 
         .room-image {
             width: 85px;
@@ -154,10 +143,18 @@
             color: #101827;
         }
 
+        table.dataTable tbody td {
+            color: #212529 !important;
+            background-color: #ffffff !important;
+        }
+
+        table.dataTable thead th {
+            color: #c5a46d !important;
+            background-color: #ffffff !important;
+        }
+
         @media (max-width: 768px) {
-            .page-layout {
-                flex-direction: column;
-            }
+            .page-layout { flex-direction: column; }
 
             .sidebar {
                 width: 100%;
@@ -165,20 +162,8 @@
                 min-height: auto;
             }
 
-            .main-content {
-                padding: 20px 15px;
-            }
+            .main-content { padding: 20px 15px; }
         }
-
-        table.dataTable tbody td {
-    color: #212529 !important;
-    background-color: #ffffff !important;
-}
-
-table.dataTable thead th {
-    color: #c5a46d !important;
-    background-color: #ffffff !important;
-}
     </style>
 </head>
 
@@ -186,9 +171,7 @@ table.dataTable thead th {
 
 <div class="page-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
-
         <div class="brand">GRAND HORIZON</div>
         <small class="muted">HOTEL MANAGEMENT</small>
 
@@ -208,14 +191,11 @@ table.dataTable thead th {
                 <i class="bi bi-box-arrow-left me-2"></i> Logout
             </button>
         </form>
-
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-
             <div>
                 <p class="text-gold mb-1">HOTEL MANAGEMENT</p>
                 <h2 class="fw-bold mb-1">Data Kamar</h2>
@@ -225,7 +205,6 @@ table.dataTable thead th {
             </div>
 
             <div class="d-flex gap-2 flex-wrap">
-
                 <a href="{{ route('admin.hotels.create') }}" class="btn-gold">
                     <i class="bi bi-plus-lg me-2"></i> Tambah Kamar
                 </a>
@@ -233,9 +212,7 @@ table.dataTable thead th {
                 <a href="{{ route('admin.hotels.export-pdf') }}" class="btn btn-danger">
                     <i class="bi bi-file-earmark-pdf me-2"></i> Export PDF
                 </a>
-
             </div>
-
         </div>
 
         @if(session('success'))
@@ -257,7 +234,6 @@ table.dataTable thead th {
         <div class="content-card">
 
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-
                 <div>
                     <h5 class="fw-bold mb-1">Daftar Kamar Hotel</h5>
                     <small class="muted">
@@ -269,16 +245,15 @@ table.dataTable thead th {
                     <i class="bi bi-buildings me-1"></i>
                     Grand Horizon Hotel
                 </span>
-
             </div>
 
             <div class="table-responsive">
-
                 <table id="tabelKamar" class="table table-hover">
 
                     <thead>
                         <tr>
                             <th>No.</th>
+                            <th>ID Hotel</th>
                             <th>Gambar</th>
                             <th>Tipe Kamar</th>
                             <th>Harga / Malam</th>
@@ -290,11 +265,11 @@ table.dataTable thead th {
                     </thead>
 
                     <tbody>
-
                         @foreach($hotels as $hotel)
-
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
+
+                                <td>{{ $hotel->id }}</td>
 
                                 <td>
                                     <img
@@ -326,22 +301,18 @@ table.dataTable thead th {
 
                                 <td>
                                     <div class="d-flex gap-2">
-
-                                        <!-- DETAIL -->
                                         <a href="{{ route('admin.hotels.show', $hotel->id) }}"
                                            class="btn btn-sm btn-outline-info"
                                            title="Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
 
-                                        <!-- EDIT -->
                                         <a href="{{ route('admin.hotels.edit', $hotel->id) }}"
                                            class="btn btn-sm btn-outline-warning"
                                            title="Edit">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
 
-                                        <!-- HAPUS -->
                                         <form
                                             action="{{ route('admin.hotels.destroy', $hotel->id) }}"
                                             method="POST"
@@ -355,15 +326,11 @@ table.dataTable thead th {
                                                     title="Hapus">
                                                 <i class="bi bi-trash"></i>
                                             </button>
-
                                         </form>
-
                                     </div>
                                 </td>
                             </tr>
-
                         @endforeach
-
                     </tbody>
 
                 </table>
@@ -373,9 +340,7 @@ table.dataTable thead th {
                         Belum ada data kamar. Silakan tambahkan data kamar terlebih dahulu.
                     </p>
                 @endif
-
             </div>
-
         </div>
 
         <p class="muted text-center mt-4 small">
@@ -383,12 +348,10 @@ table.dataTable thead th {
         </p>
 
     </main>
-
 </div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 
